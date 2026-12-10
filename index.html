@@ -2,253 +2,172 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The 5th LISA Sprint workshop in Nashville, TN, May 17-19, 2027. Join us for a hands-on workshop advancing multimessenger astronomy with LISA.">
-  <title>The 5th LISA Sprint | Nashville, TN | May 17-19, 2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 5th LISA Sprint | Nashville, TN | May 17–19, 2027</title>
+  <meta name="description" content="The 5th LISA Sprint workshop at Vanderbilt University in Nashville, TN, May 17–19, 2027. A hands-on workshop preparing the research community for LISA gravitational-wave data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The 5th LISA Sprint | Nashville, TN | May 17–19, 2027">
+  <meta property="og:description" content="A hands-on workshop at Vanderbilt University preparing the research community for LISA gravitational-wave data. Theme: Unwrapping the First LISA Common Dataset.">
+  <meta name="theme-color" content="#060912">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <style>
-    /* Global Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body, html {
-      height: 100%;
-      font-family: 'Roboto', sans-serif;
-      color: #fff;
-    }
-    html {
-      background-color: #111; /* Fallback so white text never sits on white */
-    }
-    body {
-      position: relative;
-    }
-    /* Background photo on its own fixed layer. iPhone Safari ignores
-       background-attachment: fixed, but does support position: fixed.
-       The 50% black gradient keeps white text at WCAG AA contrast
-       even over the brightest parts of the skyline. */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url('img/nashville_skyline.jpg') center / cover no-repeat;
-      z-index: -1;
-    }
-    h1, h2, h3 {
-      font-family: 'Montserrat', sans-serif;  /* Header font */
-      color: #fff;
-    }
-
-    h2, h3 {
-      font-family: 'Poppins', sans-serif;  /* Secondary header font */
-    }
-    .container {
-      width: 100%;
-      max-width: 720px; /* ~80 characters per line */
-      margin: 0 auto;
-    }
-    ul {
-        list-style-type: disc; /* Default bullet style */
-        margin-left: 40px; /* Indents the entire list */
-        padding: 0;
-    }
-
-    ul li {
-        margin-bottom: 10px; /* Adds space between list items */
-    }
-    /* Background Image */
-    .hero {
-      position: relative;
-      height: 100vh;
-      /*background: url('img/nashville_skyline.jpg') no-repeat center center/cover;
-      background-size: cover;*/
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .hero h1 {
-      font-size: 5.5rem;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
-    }
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 800px;
-      margin: 0 auto;
-      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Navigation */
-    nav {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: #fff;
-      font-weight: bold;
-      padding: 10px;
-      transition: background-color 0.3s ease;
-    }
-    nav a:hover {
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Main Section */
-    .section {
-      padding: 60px 20px;
-    }
-    .section h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-    }
-    .section p,
-    .section li {
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
-    .section p {
-      margin-bottom: 1em;
-    }
-
-    /* Call-to-action buttons */
-    .cta-button {
-      display: inline-block;
-      padding: 15px 30px;
-      background-color: #007bff;
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.2rem;
-      border-radius: 5px;
-      margin-top: 30px;
-      transition: background-color 0.3s;
-    }
-    .cta-button:hover {
-      background-color: #0056b3;
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-      .hero p {
-        font-size: 1rem;
-      }
-      .section h2 {
-        font-size: 2rem;
-      }
-    }
-
-    .floathalf {
-        width: 50%;
-        padding: 20px;
-        margin: 0;
-        float: left;
-    }
-    .clearfix::after {
-        content: "";
-        display: table;
-        clear: both;
-    }
-  </style>
+  <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <!-- Sections fade in on scroll only when scripting works; without it everything stays visible. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 
-  <!-- Hero Section -->
-  <div class="hero">
-    <nav>
-      <a href="#">Home</a>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="LISA Sprint 2027, back to top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3.5 19h17Z" stroke="#ff7a62" stroke-width="1.3"/><circle cx="12" cy="4" r="2" fill="#fff"/><circle cx="3.5" cy="19" r="2" fill="#fff"/><circle cx="20.5" cy="19" r="2" fill="#fff"/></svg>
+      <span>LISA Sprint <em>2027</em></span>
+    </a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#apply">Apply</a>
-      <a href="mailto:robert.j.rosati@nasa.gov">Contact</a>
+      <a href="#theme">Theme</a>
+      <a href="#logistics">Logistics</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#conduct">Code of Conduct</a>
     </nav>
-    <div class="hero-content">
-      <h1>The 5th LISA Sprint</h1>
-      <p>May 17–19, 2027 | Nashville, TN</p>
-    </div>
-  </div>
+  </header>
 
-  <!-- Workshop Overview Section -->
-  <section class="section">
-    <div class="container">
-      <h2 id="about">About the Workshop</h2>
-      <p>
-        The Laser Interferometer Space Antenna (LISA) is a joint effort of ESA and NASA to develop and operate the first space-based observatory of gravitational waves (GWs) in the millihertz frequency band. To prepare for LISA observations and its unique data products, we are organizing the 5th LISA Sprint at Vanderbilt University in Nashville, TN, from Monday May 17th to Wednesday May 19th, 2027
-      </p>
-      <p>
-        The meeting's goals are two-fold:
-      </p>
-      <ul>
-        <li>Connect LISA data scientists with astronomers and astrophysicists who will incorporate LISA data products into their research.</li>
-        <li>Advance the research community’s readiness to capitalize on LISA observations.</li>
-      </ul>
-    </div>
-  </section>
+  <main>
 
-  <!-- Goals & Themes Section -->
-  <section class="section" style="background-color: rgba(0,0,0,0.5);">
-    <div class="container">
-      <h2 id="apply">Workshop Theme</h2>
-      <p>The theme for this fifth meeting is <strong>Unwrapping the First LISA Common Dataset</strong>. During the workshop, small interdisciplinary teams of researchers will come together to make concrete progress on concise projects and goals related to this scientific area.</p>
-      <p>Like the 4th LISA Sprint, participants will select from a list of curated projects, selected to best advance the progress of LISA science and to address the needs of developing the LISA Science Ground Segment infrastructure in the US. You can indicate in which projects you would like to participate on your application.</p>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdASIw6-9fOIvwnjLPZFY65gE6mRr3ug0xwv3s0eqV1qQ55GQ/viewform?usp=dialog" class="cta-button">Apply for the Meeting</a> -->
-      <a href="#" class="cta-button">Application Coming Soon!</a>
-    </div>
-  </section>
-
-  <!-- Logistics Section -->
-  <section class="section">
-    <div class="container">
-      <h2>Logistics</h2>
-      <p>Logistics information coming soon!</p>
-          <!--
-      <div class="floathalf" >
-      <iframe style="width: 100%;" src="https://www.google.com/maps/d/u/0/embed?mid=1jOWxfWrjkDKrnuOPwKWZeN5Wr3lVeKg&ehbc=2E312F&noprof=1" width="640" height="480"></iframe>
+    <!-- Hero: skyline photo with an animated sketch of a binary, its gravitational waves, and LISA -->
+    <section class="hero" id="top">
+      <div class="photo"></div>
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="scrim"></div>
+      <div class="lede">
+        <p class="eyebrow"><span>May 17–19, 2027</span> <i>·</i> <span>Vanderbilt University</span> <i>·</i> <span>Nashville, TN</span></p>
+        <h1>The 5th LISA Sprint</h1>
+        <p class="theme-line"><b>Theme</b> Unwrapping the First LISA Common Dataset</p>
+        <div class="actions">
+          <span class="pill"><i></i>Applications open early 2027</span>
+          <a class="more" href="#about">About the workshop&nbsp;↓</a>
+        </div>
       </div>
-      <div class="floathalf" style="background-color: rgba(0,0,0,0.6);">
-      <p>The 2025 LISA Sprint will take place at the Downtown Branch of the Huntsville Public Library. As you can see on the map to the left, the library is a short walk from Downtown Huntsville’s Big Spring Park and its nearby hotels and restaurants. There is also a Publix in this walking area as well for any grocery or other needs. The downtown area requires an Uber (or rental car) to get to from the airport. But, once you are in the downtown area, you will not need a vehicle to get around. </p>
-          -->
-      <p><b>Schedule</b>: Start at <strong>Vanderbilt University's Sony Building, room TBD</strong> 9:30 am. Lunch 12:30pm - 1:30 pm. Finish at 5pm, except for the last day when we'll finish at 3pm.</p>
+      <div class="scene-note">
+        <p class="figcap">Schematic, not to scale<span class="figcap-more">: gravitational waves from a compact binary sweeping over the three LISA spacecraft.</span></p>
+        <button class="motion" id="motion" type="button">Pause animation</button>
+      </div>
+    </section>
 
-      <p>Ad for Nashville tourism, things to do, excursions, etc goes here.</p>
-      <p>Here is another small map of possible lunch locations and their walking distance from the Sony Building:</p>
-      <a href="./" class="cta-button">Lunch locations</a>
-      <!-- </div> -->
-
+    <!-- Key facts -->
+    <div class="facts">
+      <div class="fact rv"><p class="eyebrow">Dates</p> <strong>May 17–19, 2027</strong> <span>Monday to Wednesday</span></div>
+      <div class="fact rv" style="--d:.07s"><p class="eyebrow">Venue</p> <strong>Sony Chapel</strong> <span>17th &amp; Horton Building, Vanderbilt University</span></div>
+      <div class="fact rv" style="--d:.14s"><p class="eyebrow">Format</p> <strong>Team project sprint</strong> <span>Hands-on, no talks; small teams on curated projects</span></div>
+      <div class="fact rv" style="--d:.21s"><p class="eyebrow">Applications</p> <strong>Opening early 2027</strong> <span>The form will be linked here</span></div>
     </div>
-  </section>
-  <section class="section" style="background-color: rgba(0,0,0,0.5);">
-    <div class="container">
-        <h2 id="conduct">Code of Conduct</h2>
-        <p>Our Code of Conduct for the meeting is available here.</p>
-        <a href="./LISA_sprint_CODE_OF_CONDUCT.pdf" class="cta-button">Code of Conduct</a>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">01 · About</p><h2>About the workshop</h2></div>
+        <div class="body">
+          <p class="lead rv">The Laser Interferometer Space Antenna (LISA) is a joint effort of ESA and NASA to develop and operate the first space-based observatory of gravitational waves in the millihertz frequency band.</p>
+          <p class="rv">To prepare for LISA observations and its unique data products, we are organizing the 5th LISA Sprint at Vanderbilt University in Nashville, TN, from Monday, May 17 to Wednesday, May 19, 2027. The meeting's goals are two-fold:</p>
+          <div class="cards">
+            <div class="card rv"><p class="eyebrow">Goal 1</p><p class="goal">Connect LISA data scientists with astronomers and astrophysicists who will incorporate LISA data products into their research.</p></div>
+            <div class="card rv" style="--d:.08s"><p class="eyebrow">Goal 2</p><p class="goal">Advance the research community's readiness to capitalize on LISA observations.</p></div>
+          </div>
+          <p class="past rv">Earlier Sprints:
+            <a href="https://indico.flatironinstitute.org/event/570/" target="_blank" rel="noopener">New York 2020</a> ·
+            <a href="https://lisa-sprint-2024.caltech.edu/" target="_blank" rel="noopener">Pasadena 2024</a> ·
+            <a href="https://tlittenberg.github.io/lisa_sprint_2025/" target="_blank" rel="noopener">Huntsville 2025</a> ·
+            <a href="https://www.lisamission.org/4th-lisa-sprint-may-11-13-2026-in-bozeman-montana/" target="_blank" rel="noopener">Bozeman 2026</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theme -->
+    <section class="block alt" id="theme">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">02 · Theme</p><h2>Unwrapping the First LISA Common Dataset</h2></div>
+        <div class="body">
+          <p class="lead rv">During the workshop, small interdisciplinary teams of researchers will come together to make concrete progress on concise projects and goals related to this scientific area.</p>
+          <p class="rv">Like the 4th LISA Sprint, participants will select from a list of curated projects, selected to best advance the progress of LISA science and to address the needs of developing the LISA Science Ground Segment infrastructure in the US. You can indicate in which projects you would like to participate on your application.</p>
+          <p class="rv">This will be a hands-on workshop: there will be no talks, only brief project descriptions at the beginning of the workshop and a show-and-tell at the close of the meeting to share progress with the group.</p>
+          <div class="cards">
+            <div class="card pending rv"><p class="eyebrow">Projects</p><h3>To be announced</h3><p>The curated project list will be posted here.</p></div>
+            <!-- When the form opens: replace this card's text with a link to it, and turn the hero pill and the "Applications" fact into links too. -->
+            <div class="card pending rv" style="--d:.08s"><p class="eyebrow">Applications</p><h3>Opening in early 2027</h3><p>The application form will be linked here when it opens. Space is limited, so applying does not guarantee acceptance.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logistics -->
+    <section class="block" id="logistics">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">03 · Logistics</p><h2>Where and when</h2></div>
+        <div class="body">
+          <div class="cards flush">
+            <div class="card rv">
+              <p class="eyebrow">Venue</p>
+              <h3>Sony Chapel</h3>
+              <p>17th &amp; Horton Building (formerly the Sony Building)<br>Vanderbilt University<br>1400 18th Avenue South<br>Nashville, TN 37212</p>
+              <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=1400+18th+Avenue+South%2C+Nashville%2C+TN+37212" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+            <div class="card rv" style="--d:.08s">
+              <p class="eyebrow">Schedule</p>
+              <table class="sched">
+                <tr><th scope="row">Mon, May 17</th><td>9:30 am – 5:00 pm</td></tr>
+                <tr><th scope="row">Tue, May 18</th><td>9:30 am – 5:00 pm</td></tr>
+                <tr><th scope="row">Wed, May 19</th><td>9:30 am – 3:00 pm</td></tr>
+              </table>
+              <p class="note">Lunch 12:30 – 1:30 pm each day.</p>
+            </div>
+            <div class="card wide rv"><p class="eyebrow">Cost and travel</p><p>There is no registration fee, and no financial support is available. Participants arrange their own travel and lodging; no hotel block is reserved.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizers -->
+    <section class="block alt" id="organizers">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">04 · Organizers</p><h2>Organizers and contact</h2></div>
+        <div class="body">
+          <ul class="people">
+            <li class="rv"><h3>Stephen Taylor</h3><p>Vanderbilt University</p><a class="textlink" href="mailto:stephen.r.taylor@vanderbilt.edu">stephen.r.taylor@vanderbilt.edu</a></li>
+            <li class="rv" style="--d:.08s"><h3>Alexander Criswell</h3><p>Research Assistant Professor, Vanderbilt University<br>Adjunct Professor, Fisk University</p><a class="textlink" href="mailto:alexander.criswell@vanderbilt.edu">alexander.criswell@vanderbilt.edu</a></li>
+            <li class="rv" style="--d:.16s"><h3>Robert Rosati</h3><p>NASA Marshall Space Flight Center</p><a class="textlink" href="mailto:robert.j.rosati@nasa.gov">robert.j.rosati@nasa.gov</a></li>
+          </ul>
+          <p class="note rv">Questions about the workshop? Write to Stephen Taylor, Alexander Criswell or Robert Rosati.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code of Conduct -->
+    <section class="block" id="conduct">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">05 · Conduct</p><h2>Code of Conduct</h2></div>
+        <div class="body">
+          <p class="lead rv">Our Code of Conduct for the meeting is available here.</p>
+          <a class="btn rv" href="LISA_sprint_CODE_OF_CONDUCT.pdf">Read the Code of Conduct (PDF)</a>
+          <p class="note rv">To raise a concern, contact any of the <a href="#organizers">organizers</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div class="logos">
+        <img src="img/nasa.svg" alt="NASA" width="72" height="60">
+        <img src="img/vanderbilt.svg" alt="Vanderbilt University" width="201" height="44">
+      </div>
+      <p class="fine">The 5th LISA Sprint · May 17–19, 2027 · Nashville, TN<br>Skyline photo: <a href="https://lccn.loc.gov/2010630791">Carol M. Highsmith, Library of Congress</a></p>
     </div>
-  </section>
-
-  <div style="clear: both;"></div>
-
-  <!-- Footer Section -->
-  <footer style="background-color: #333; color: #fff; padding: 20px; text-align: center;">
-    <p>&copy; 2027 The 5th LISA Sprint | All Rights Reserved</p>
-    <p style="font-size: 0.8rem; margin-top: 8px; opacity: 0.8;">Background photo: <a href="https://lccn.loc.gov/2010630791" style="color: inherit;">Carol M. Highsmith, Library of Congress</a></p>
   </footer>
-
 
 </body>
 </html>
